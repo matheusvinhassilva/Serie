@@ -7,7 +7,7 @@ import { dataCurta, duracao, inicioDaSemana, kg, mesAno } from "../tempo";
 import type { Sessao } from "../tipos";
 
 export function Historico() {
-  const [plano] = usePlano();
+  const plano = usePlano();
   const [historico] = useHistorico();
 
   const semana = historico.filter((s) => new Date(s.fim ?? s.inicio).getTime() >= inicioDaSemana()).length;
@@ -59,7 +59,7 @@ export function Historico() {
 }
 
 export function Feito({ id }: { id: string }) {
-  const [plano] = usePlano();
+  const plano = usePlano();
   const [historico, salvarHistorico] = useHistorico();
   const sessao = historico.find((s) => s.id === id);
   if (!sessao) return <Cabecalho titulo="Treino não encontrado" voltar={{ href: "#/historico", rotulo: "Histórico" }} />;

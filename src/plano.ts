@@ -1,60 +1,7 @@
-// Plano sugerido (ABC) montado só com o que existe na academia. Dá para mudar tudo na aba Treinos.
+// Regras do rodízio, da "última vez" e dos números do treino. O plano em si vem do treino.json importado.
 
 import { exercicio } from "./academia";
-import type { ItemPlano, Plano, Sessao, TreinoPlano } from "./tipos";
-
-const i = (exercicio: string, series: number, reps: string, descanso = 90): ItemPlano => ({ exercicio, series, reps, descanso });
-const aquecimento = (aparelho: string): ItemPlano => i(aparelho, 1, "5 min", 0);
-
-export const PLANO_SUGERIDO: Plano = {
-  treinos: [
-    {
-      id: "a",
-      nome: "A",
-      titulo: "Peito, ombro e tríceps",
-      itens: [
-        aquecimento("esteira"),
-        i("supino-reto", 4, "8–10", 120),
-        i("supino-inclinado-halteres", 3, "10–12"),
-        i("voador", 3, "12", 60),
-        i("desenvolvimento-maquina", 3, "10"),
-        i("elevacao-lateral", 3, "12–15", 60),
-        i("triceps-pulley", 3, "12", 60),
-        i("triceps-frances", 3, "12", 60),
-      ],
-    },
-    {
-      id: "b",
-      nome: "B",
-      titulo: "Costas, bíceps e abdômen",
-      itens: [
-        aquecimento("bike-vertical"),
-        i("puxada-frente", 4, "10"),
-        i("remada-baixa", 3, "10"),
-        i("remada-unilateral", 3, "10"),
-        i("crucifixo-inverso", 3, "15", 60),
-        i("rosca-scott", 3, "10", 60),
-        i("rosca-martelo", 3, "12", 60),
-        i("abdominal-maquina", 3, "15", 45),
-      ],
-    },
-    {
-      id: "c",
-      nome: "C",
-      titulo: "Pernas e glúteo",
-      itens: [
-        aquecimento("bike-horizontal"),
-        i("agachamento-livre", 4, "8", 150),
-        i("leg-press", 3, "10–12", 120),
-        i("extensora", 3, "12", 60),
-        i("mesa-flexora", 3, "12", 60),
-        i("elevacao-pelvica", 3, "10"),
-        i("abdutora", 3, "15", 45),
-        i("panturrilha-leg", 4, "15", 45),
-      ],
-    },
-  ],
-};
+import type { Plano, Sessao, TreinoPlano } from "./tipos";
 
 /** Cor de cada treino pela posição no plano. */
 const CORES = ["#e4572e", "#2b6cb0", "#2f855a", "#805ad5", "#c05621", "#b83280"];
@@ -103,6 +50,7 @@ export function novaSessao(treino: TreinoPlano, historico: Sessao[]): Sessao {
           exercicio: item.exercicio,
           reps: item.reps,
           descanso: item.descanso,
+          nota: item.nota,
           series: Array.from({ length: item.series }, (_, n) => {
             const base = anterior[Math.min(n, anterior.length - 1)];
             return {

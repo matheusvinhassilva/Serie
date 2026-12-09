@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "treino": "node scripts/converter.ts",
+    "exercicios": "node scripts/exercicios.ts",
     "icones": "node scripts/icones.ts"
   },
   "dependencies": {

@@ -2,3 +2,7 @@ node_modules/
 dist/
 .DS_Store
 .claude/
+
+# Treinos de cada pessoa: ficam só no Mac, nunca vão para o site nem para o git
+dados/
+exemplos/*.json

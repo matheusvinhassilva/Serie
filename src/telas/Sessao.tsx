@@ -41,7 +41,7 @@ function CampoNumero({ valor, aoMudar, rotulo, placeholder }: { valor: number | 
 export function Sessao() {
   const [sessao, salvarSessao] = useSessao();
   const [historico, salvarHistorico] = useHistorico();
-  const [plano] = usePlano();
+  const plano = usePlano();
   const [, salvarDescanso] = useDescanso();
   const agora = useRelogio(true, 15000);
 
@@ -189,6 +189,7 @@ function CartaoExercicio({
           <OndeFazer ex={info} />
         </div>
       </header>
+      {ex.nota && <p className="dica nota">{ex.nota}</p>}
       {info.dica && <p className="dica">{info.dica}</p>}
       <p className="meta">
         Meta: {tempo ? ex.reps : `${ex.series.length} × ${ex.reps}`}

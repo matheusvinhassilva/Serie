@@ -7,6 +7,8 @@ export interface ItemPlano {
   reps: string;
   /** Descanso entre séries, em segundos. */
   descanso: number;
+  /** Orientação para este exercício ("pegada aberta", "cadência lenta"). */
+  nota?: string;
 }
 
 export interface TreinoPlano {
@@ -18,7 +20,20 @@ export interface TreinoPlano {
   itens: ItemPlano[];
 }
 
+/** Versão do formato do treino.json. Mude quando o formato mudar de um jeito que o app antigo não entenda. */
+export const VERSAO_FORMATO = 1;
+
+/** O treino.json de uma pessoa, gerado no Mac pelo conversor (scripts/converter.ts) e importado no celular. */
 export interface Plano {
+  app: "serie";
+  tipo: "treino";
+  formato: number;
+  /** De quem é o treino: "Matheus". */
+  pessoa: string;
+  /** ISO. */
+  geradoEm: string;
+  /** Orientações gerais (parágrafos). */
+  observacoes: string[];
   treinos: TreinoPlano[];
 }
 
@@ -33,6 +48,7 @@ export interface ExercicioSessao {
   exercicio: string;
   reps: string;
   descanso: number;
+  nota?: string;
   series: Serie[];
 }
 
@@ -51,6 +67,7 @@ export interface Sessao {
 /** Arquivo de backup (Ajustes › Exportar). */
 export interface Backup {
   app: "serie";
+  tipo: "backup";
   formato: 1;
   exportadoEm: string;
   plano: Plano;

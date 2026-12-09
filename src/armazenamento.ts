@@ -1,7 +1,8 @@
 // Tudo fica no próprio celular (localStorage do app instalado). Nada vai para a internet.
 
 import { useCallback, useEffect, useState } from "react";
-import type { Backup, Plano, Sessao } from "./tipos";
+import { exercicio } from "./academia";
+import { VERSAO_FORMATO, type Backup, type Plano, type Sessao } from "./tipos";
 
 const PREFIXO = "serie.";
 const EVENTO = "serie:armazenado";
@@ -43,7 +44,7 @@ export function apagarTudo(): void {
 }
 
 export function gerarBackup(plano: Plano, historico: Sessao[]): Backup {
-  return { app: "serie", formato: 1, exportadoEm: new Date().toISOString(), plano, historico };
+  return { app: "serie", tipo: "backup", formato: 1, exportadoEm: new Date().toISOString(), plano, historico };
 }
 
 export function baixarBackup(backup: Backup): void {
@@ -51,23 +52,49 @@ export function baixarBackup(backup: Backup): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `serie-backup-${backup.exportadoEm.slice(0, 10)}.json`;
+  a.download = `serie-backup-${slug(backup.plano.pessoa)}-${backup.exportadoEm.slice(0, 10)}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/** Lê o arquivo escolhido e confere se é um backup do Série. */
-export async function lerBackup(arquivo: File): Promise<Backup> {
+function slug(texto: string): string {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+export type Arquivo = { tipo: "treino"; plano: Plano } | { tipo: "backup"; backup: Backup };
+
+/** Confere se o plano está no formato certo e só usa exercícios que o app conhece. */
+function conferirPlano(plano: Partial<Plano> | undefined): Plano {
+  if (!plano || plano.app !== "serie" || !Array.isArray(plano.treinos)) throw new Error("Este JSON não é um treino do Série.");
+  if (plano.formato !== VERSAO_FORMATO) {
+    throw new Error(`Este treino está no formato ${plano.formato}, e o app lê o formato ${VERSAO_FORMATO}. Gere o JSON de novo no Mac.`);
+  }
+  const desconhecidos = plano.treinos.flatMap((t) => t.itens.map((i) => i.exercicio)).filter((id) => !exercicio(id));
+  if (desconhecidos.length) {
+    throw new Error(`O treino usa exercícios que este app não conhece (${[...new Set(desconhecidos)].join(", ")}). Abra o app com internet para atualizar e tente de novo.`);
+  }
+  return plano as Plano;
+}
+
+/** Lê o treino.json (gerado no Mac) ou um backup exportado pelo próprio app. */
+export async function lerArquivo(arquivo: File): Promise<Arquivo> {
   let dados: unknown;
   try {
     dados = JSON.parse(await arquivo.text());
   } catch {
-    throw new Error("O arquivo não é um JSON válido.");
+    throw new Error("O arquivo não é um JSON válido. Escolha o treino.json que veio do Mac.");
   }
-  const backup = dados as Partial<Backup> | null;
-  if (!backup || backup.app !== "serie" || !backup.plano || !Array.isArray(backup.plano.treinos) || !Array.isArray(backup.historico)) {
-    throw new Error("Este arquivo não é um backup do Série.");
-  }
+  const obj = dados as { tipo?: string; plano?: Partial<Plano>; historico?: unknown } | null;
+  // Pede ao navegador para não apagar os dados do app quando faltar espaço.
   await navigator.storage?.persist?.();
-  return backup as Backup;
+  if (obj?.tipo === "backup") {
+    if (!Array.isArray(obj.historico)) throw new Error("Este backup está incompleto.");
+    return { tipo: "backup", backup: { ...(obj as Backup), plano: conferirPlano(obj.plano) } };
+  }
+  return { tipo: "treino", plano: conferirPlano(obj as Partial<Plano>) };
 }

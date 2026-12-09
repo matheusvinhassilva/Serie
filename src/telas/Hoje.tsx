@@ -7,7 +7,7 @@ import { duracao, inicioDaSemana, kg, quando, saudacao, useRelogio } from "../te
 import type { TreinoPlano } from "../tipos";
 
 export function Hoje() {
-  const [plano] = usePlano();
+  const plano = usePlano();
   const [historico] = useHistorico();
   const [sessao, salvarSessao] = useSessao();
   const agora = useRelogio(true, 30000);
@@ -23,7 +23,7 @@ export function Hoje() {
 
   return (
     <ComTema cor={cor}>
-      <Cabecalho titulo={sessao ? "Treino em andamento" : proximo ? `Hoje é dia de ${proximo.nome}` : "Monte seu treino"} sobre={saudacao(new Date(agora))}>
+      <Cabecalho titulo={sessao ? "Treino em andamento" : proximo ? `Hoje é dia de ${proximo.nome}` : "Sem treinos"} sobre={`${saudacao(new Date(agora))}, ${plano.pessoa.split(" ")[0]}!`}>
         <p className="hero-texto">
           {semana.length === 0 ? "Nenhum treino nesta semana ainda." : `${semana.length} ${semana.length === 1 ? "treino" : "treinos"} nesta semana.`}
           {historico[0] && ` Último: ${historico[0].nome} ${quando(historico[0].fim ?? historico[0].inicio, agora)}.`}
@@ -48,7 +48,7 @@ export function Hoje() {
             <Letra nome={proximo.nome} cor={cor} grande />
             <span className="cartao-principal-texto">
               <small>Próximo treino</small>
-              <strong>{proximo.titulo}</strong>
+              <strong>{proximo.titulo || `Treino ${proximo.nome}`}</strong>
               <span className="ajuda">{proximo.itens.length} exercícios</span>
             </span>
             <button type="button" className="botao-principal compacto" onClick={() => comecar(proximo)}>
@@ -56,8 +56,8 @@ export function Hoje() {
             </button>
           </div>
         ) : (
-          <a className="botao-principal" href="#/treinos">
-            Criar um treino
+          <a className="botao-principal" href="#/ajustes">
+            Importar treino.json
           </a>
         )}
       </div>
@@ -69,7 +69,7 @@ export function Hoje() {
             {plano.treinos.map((t) => (
               <button key={t.id} type="button" className={`mini-treino${t.id === proximo?.id ? " sugerido" : ""}`} onClick={() => comecar(t)}>
                 <Letra nome={t.nome} cor={corDoTreino(plano, t.id)} />
-                <span>{t.titulo}</span>
+                <span>{t.titulo || `Treino ${t.nome}`}</span>
               </button>
             ))}
           </div>

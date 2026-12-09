@@ -7,7 +7,6 @@ export type Rota =
   | { tela: "sessao" }
   | { tela: "treinos" }
   | { tela: "treino"; id: string }
-  | { tela: "adicionar"; id: string }
   | { tela: "historico" }
   | { tela: "feito"; id: string }
   | { tela: "aparelhos" }
@@ -15,8 +14,8 @@ export type Rota =
   | { tela: "ajustes" };
 
 function lerRota(): Rota {
-  const [tela, id, extra] = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
-  if (tela === "treino" && id) return extra === "adicionar" ? { tela: "adicionar", id } : { tela: "treino", id };
+  const [tela, id] = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+  if (tela === "treino" && id) return { tela: "treino", id };
   if (tela === "feito" && id) return { tela: "feito", id };
   if (tela === "exercicio" && id) return { tela: "exercicio", id };
   if (tela === "sessao" || tela === "treinos" || tela === "historico" || tela === "aparelhos" || tela === "ajustes") return { tela };
