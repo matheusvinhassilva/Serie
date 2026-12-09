@@ -1,7 +1,8 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { aparelho, anilhasPorLado, GRUPOS, type Exercicio } from "./academia";
 import { cancelarAviso } from "./aviso";
 import { useDescanso } from "./dados";
+import { fotosDoExercicio } from "./fotos";
 import { IconeEngrenagem } from "./icones";
 import { kg, mmss, useRelogio } from "./tempo";
 
@@ -143,5 +144,66 @@ export function Grafico({ valores }: { valores: number[] }) {
         <circle key={n} cx={x} cy={y} r={n === pontos.length - 1 ? 4.5 : 3} fill="var(--tema)" />
       ))}
     </svg>
+  );
+}
+
+/** Início e fim do movimento, alternando (fica parado com "reduzir movimento"). */
+function Movimento({ id }: { id: string }) {
+  const fotos = fotosDoExercicio(id);
+  if (!fotos) return null;
+  return (
+    <span className="movimento">
+      <img src={fotos[0]} alt="" loading="lazy" decoding="async" />
+      <img src={fotos[1]} alt="" loading="lazy" decoding="async" className="fim" />
+    </span>
+  );
+}
+
+/**
+ * Foto do exercício. `miniatura`: quadrado pequeno; com `ampliavel`, um toque abre a foto grande.
+ * Sem foto, não mostra nada.
+ */
+export function FotoExercicio({ id, nome, miniatura, ampliavel }: { id: string; nome: string; miniatura?: boolean; ampliavel?: boolean }) {
+  const [aberta, setAberta] = useState(false);
+  useEffect(() => {
+    if (!aberta) return;
+    const fechar = (e: KeyboardEvent) => e.key === "Escape" && setAberta(false);
+    window.addEventListener("keydown", fechar);
+    return () => window.removeEventListener("keydown", fechar);
+  }, [aberta]);
+  if (!fotosDoExercicio(id)) return null;
+
+  if (!miniatura) {
+    return (
+      <figure className="foto-exercicio">
+        <Movimento id={id} />
+        <figcaption>Início e fim do movimento</figcaption>
+      </figure>
+    );
+  }
+  if (!ampliavel) {
+    return (
+      <span className="foto-miniatura" aria-hidden="true">
+        <Movimento id={id} />
+      </span>
+    );
+  }
+  return (
+    <>
+      <button type="button" className="foto-miniatura" aria-label={`Ver foto: ${nome}`} onClick={() => setAberta(true)}>
+        <Movimento id={id} />
+      </button>
+      {aberta && (
+        <div className="foto-ampliada" role="dialog" aria-label={nome} onClick={() => setAberta(false)}>
+          <figure>
+            <Movimento id={id} />
+            <figcaption>
+              {nome}
+              <small>Toque para fechar</small>
+            </figcaption>
+          </figure>
+        </div>
+      )}
+    </>
   );
 }

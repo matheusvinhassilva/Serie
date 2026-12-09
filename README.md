@@ -11,7 +11,7 @@ App de treino (PWA) para a academia do condomínio, feito no mesmo molde do Pase
 
 | Aba | O que tem |
 | --- | --- |
-| **Hoje** | O próximo treino do rodízio (A → B → C → A...), ou o treino em andamento. |
+| **Hoje** | O próximo treino do rodízio (A → B → C → A...), ou o treino em andamento. Dá para escolher outro: ele vai para o cartão principal e começa só pelo botão **Começar**. |
 | **Treino** (durante) | Cada exercício com as séries para anotar kg e repetições, já preenchidas com a última vez. Ao marcar uma série começa o descanso, com bipe e vibração no fim. Na barra, mostra as anilhas de cada lado. A tela fica acesa. |
 | **Treinos** | Os treinos importados, com séries, reps, descanso e as notas de cada exercício. |
 | **Histórico** | Treinos concluídos, volume (kg × reps) e, em cada exercício, o recorde e o gráfico da evolução. |
@@ -27,6 +27,7 @@ App de treino (PWA) para a academia do condomínio, feito no mesmo molde do Pase
 | `scripts/exercicios.ts` | Lista os exercícios da academia com o nome certo. |
 | `src/academia.ts` | Aparelhos, exercícios, halteres e anilhas da academia. Mude aqui quando chegar ou sair um aparelho. |
 | `src/plano.ts` | Regras do rodízio e da "última vez". |
+| `src/fotos.ts` + `public/exercicios/` | Fotos dos exercícios (início e fim do movimento). |
 | `src/tipos.ts` | Formato do `treino.json`, das sessões e do backup. |
 | `src/telas/` | As telas (React). |
 | `scripts/icones.ts` | Gera os ícones em `public/`. |
@@ -72,6 +73,12 @@ Orientações gerais (aparecem no topo da aba Treinos).
 - `- <exercício>: <séries> × <reps>, descanso <s>s — <nota>`. Vale `x` no lugar de `×`. Sem descanso, fica 90s. A nota é opcional e aparece no treino.
 - Cardio: `- Esteira: 10 min`.
 - O nome do exercício pode ser abreviado quando não deixa dúvida (`Voador`, `Leg press`). A lista completa sai em `npm run exercicios`.
+
+### Fotos dos exercícios
+
+Ficam em `public/exercicios/<id>-0.jpg` (início) e `<id>-1.jpg` (fim), 400 px de largura, e o app alterna as duas como uma animação. Vêm do [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), em domínio público; `src/fotos.ts` diz qual exercício de lá foi usado em cada um daqui. A foto mostra o movimento: o aparelho pode ser de outra marca. Elas são do site, então o `treino.json` não muda por causa delas.
+
+Para um exercício novo, baixe as duas fotos de `exercises/<Nome>/0.jpg` e `1.jpg` no repositório deles, reduza (`sips -s format jpeg -s formatOptions 55 --resampleWidth 400 0.jpg --out public/exercicios/<id>-0.jpg`) e acrescente a linha em `src/fotos.ts`.
 
 ### Como a carga é anotada
 

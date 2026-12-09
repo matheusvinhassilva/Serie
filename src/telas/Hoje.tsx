@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { exercicio } from "../academia";
 import { Cabecalho, ComTema, Letra } from "../componentes";
 import { useHistorico, usePlano, useSessao } from "../dados";
@@ -12,7 +13,11 @@ export function Hoje() {
   const [sessao, salvarSessao] = useSessao();
   const agora = useRelogio(true, 30000);
 
-  const proximo = proximoTreino(plano, historico);
+  const sugerido = proximoTreino(plano, historico);
+  // Tocar em outro treino só o escolhe: começar é sempre pelo botão do cartão principal.
+  const [escolhidoId, setEscolhidoId] = useState<string | null>(null);
+  const proximo = plano.treinos.find((t) => t.id === escolhidoId) ?? sugerido;
+  const outro = proximo !== sugerido;
   const semana = historico.filter((s) => new Date(s.fim ?? s.inicio).getTime() >= inicioDaSemana(agora));
   const cor = corDoTreino(plano, sessao?.treino ?? proximo?.id ?? "");
 
@@ -23,7 +28,7 @@ export function Hoje() {
 
   return (
     <ComTema cor={cor}>
-      <Cabecalho titulo={sessao ? "Treino em andamento" : proximo ? `Hoje é dia de ${proximo.nome}` : "Sem treinos"} sobre={`${saudacao(new Date(agora))}, ${plano.pessoa.split(" ")[0]}!`}>
+      <Cabecalho titulo={sessao ? "Treino em andamento" : proximo ? outro ? `Treino ${proximo.nome} escolhido` : `Hoje é dia de ${proximo.nome}` : "Sem treinos"} sobre={`${saudacao(new Date(agora))}, ${plano.pessoa.split(" ")[0]}!`}>
         <p className="hero-texto">
           {semana.length === 0 ? "Nenhum treino nesta semana ainda." : `${semana.length} ${semana.length === 1 ? "treino" : "treinos"} nesta semana.`}
           {historico[0] && ` Último: ${historico[0].nome} ${quando(historico[0].fim ?? historico[0].inicio, agora)}.`}
@@ -47,7 +52,7 @@ export function Hoje() {
           <div className="cartao-principal">
             <Letra nome={proximo.nome} cor={cor} grande />
             <span className="cartao-principal-texto">
-              <small>Próximo treino</small>
+              <small>{outro ? "Treino escolhido" : "Próximo treino"}</small>
               <strong>{proximo.titulo || `Treino ${proximo.nome}`}</strong>
               <span className="ajuda">{proximo.itens.length} exercícios</span>
             </span>
@@ -64,10 +69,16 @@ export function Hoje() {
 
       {!sessao && plano.treinos.length > 1 && (
         <>
-          <h2 className="secao">Ou escolha outro</h2>
+          <h2 className="secao">{outro ? "Trocar o treino" : "Ou escolha outro"}</h2>
           <div className="grade-treinos">
             {plano.treinos.map((t) => (
-              <button key={t.id} type="button" className={`mini-treino${t.id === proximo?.id ? " sugerido" : ""}`} onClick={() => comecar(t)}>
+              <button
+                key={t.id}
+                type="button"
+                className={`mini-treino${t.id === proximo?.id ? " sugerido" : ""}`}
+                aria-pressed={t.id === proximo?.id}
+                onClick={() => setEscolhidoId(t.id === sugerido?.id ? null : t.id)}
+              >
                 <Letra nome={t.nome} cor={corDoTreino(plano, t.id)} />
                 <span>{t.titulo || `Treino ${t.nome}`}</span>
               </button>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { exercicio, UNIDADE, type Carga } from "../academia";
 import { agendarAviso, cancelarAviso, manterTelaAcesa } from "../aviso";
-import { AnilhasDaBarra, Cabecalho, ComTema, OndeFazer } from "../componentes";
+import { AnilhasDaBarra, Cabecalho, ComTema, FotoExercicio, OndeFazer } from "../componentes";
 import { useDescanso, useHistorico, usePlano, useSessao } from "../dados";
 import { corDoTreino, seriesFeitas, ultimaVez } from "../plano";
 import { irPara } from "../rota";
@@ -188,6 +188,7 @@ function CartaoExercicio({
           </h2>
           <OndeFazer ex={info} />
         </div>
+        <FotoExercicio id={info.id} nome={info.nome} miniatura ampliavel />
       </header>
       {ex.nota && <p className="dica nota">{ex.nota}</p>}
       {info.dica && <p className="dica">{info.dica}</p>}

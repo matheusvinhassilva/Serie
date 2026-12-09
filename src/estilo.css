@@ -1002,3 +1002,109 @@ ol.lista-simples li a {
   background: var(--verde);
   box-shadow: 0 0 0 2px var(--cartao);
 }
+
+/* ---------- fotos dos exercícios ---------- */
+
+.movimento {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--campo);
+}
+
+.movimento img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A segunda foto (fim do movimento) aparece e some: início, fim, início... */
+.movimento .fim {
+  animation: alternar 2.4s steps(1, end) infinite;
+}
+
+@keyframes alternar {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .movimento .fim {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.foto-miniatura {
+  flex: none;
+  width: 84px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: none;
+}
+
+.foto-exercicio {
+  margin: 0 0 12px;
+}
+
+.foto-exercicio .movimento {
+  border-radius: 12px;
+}
+
+.foto-exercicio figcaption {
+  margin-top: 4px;
+  color: var(--suave);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.foto-ampliada {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(0 0 0 / 0.82);
+}
+
+.foto-ampliada figure {
+  width: min(560px, 100%);
+  margin: 0;
+}
+
+.foto-ampliada .movimento {
+  border-radius: 16px;
+}
+
+.foto-ampliada figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 10px;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.foto-ampliada small {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.exercicio-topo > div,
+.item-plano-topo > div {
+  flex: 1;
+  min-width: 0;
+}

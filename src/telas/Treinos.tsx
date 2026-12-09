@@ -1,5 +1,5 @@
 import { exercicio } from "../academia";
-import { Cabecalho, ComTema, Letra, OndeFazer } from "../componentes";
+import { Cabecalho, ComTema, FotoExercicio, Letra, OndeFazer } from "../componentes";
 import { useHistorico, usePlano, useSessao } from "../dados";
 import { corDoTreino, novaSessao } from "../plano";
 import { irPara } from "../rota";
@@ -84,6 +84,7 @@ export function Treino({ id }: { id: string }) {
                 </p>
                 {item.nota && <p className="dica nota">{item.nota}</p>}
               </div>
+              <FotoExercicio id={ex.id} nome={ex.nome} miniatura />
             </div>
           </a>
         );

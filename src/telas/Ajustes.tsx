@@ -100,7 +100,11 @@ export function Ajustes() {
         </button>
       </section>
 
-      <p className="rodape">Série · funciona sem internet</p>
+      <p className="rodape">
+        Série · funciona sem internet
+        <br />
+        Fotos dos exercícios: <a href="https://github.com/yuhonas/free-exercise-db">Free Exercise DB</a> (domínio público)
+      </p>
     </>
   );
 }

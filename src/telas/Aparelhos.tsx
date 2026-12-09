@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ANILHAS, APARELHOS, CATEGORIAS, exercicio, exerciciosDoAparelho, GRUPOS, HALTERES, UNIDADE, type Categoria } from "../academia";
-import { AnilhasDaBarra, Cabecalho, ComTema, Grafico, OndeFazer } from "../componentes";
+import { AnilhasDaBarra, Cabecalho, ComTema, FotoExercicio, Grafico, OndeFazer } from "../componentes";
 import { useHistorico } from "../dados";
 import { dataCurta, kg } from "../tempo";
 
@@ -84,6 +84,7 @@ export function TelaExercicio({ id }: { id: string }) {
     <ComTema cor="#e4572e">
       <Cabecalho titulo={ex.nome} selo={GRUPOS[ex.grupo]} voltar={{ href: "voltar", rotulo: "Voltar" }} />
       <section className="cartao sobe">
+        <FotoExercicio id={ex.id} nome={ex.nome} />
         <OndeFazer ex={ex} />
         {ex.dica && <p className="dica">{ex.dica}</p>}
         <p className="ajuda">Carga anotada em {UNIDADE[ex.carga]}.</p>
