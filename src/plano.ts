@@ -54,7 +54,8 @@ export function novaSessao(treino: TreinoPlano, historico: Sessao[]): Sessao {
           series: Array.from({ length: item.series }, (_, n) => {
             const base = anterior[Math.min(n, anterior.length - 1)];
             return {
-              carga: base?.carga ?? (exercicio(item.exercicio)?.carga === "tempo" && Number.isFinite(repsPlano) ? repsPlano : null),
+              // Cardio vem sempre com os minutos do plano (o mesmo aparelho pode ser aquecimento e cardio do fim).
+              carga: exercicio(item.exercicio)?.carga === "tempo" ? (Number.isFinite(repsPlano) ? repsPlano : null) : (base?.carga ?? null),
               reps: base?.reps ?? (Number.isFinite(repsPlano) && exercicio(item.exercicio)?.carga !== "tempo" ? repsPlano : null),
               feita: false,
             };
