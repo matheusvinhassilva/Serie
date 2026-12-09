@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { exercicio } from "../academia";
-import { Cabecalho, ComTema, Letra } from "../componentes";
+import { Cabecalho, ComTema, Letra, LinhaExercicio } from "../componentes";
 import { useHistorico, usePlano, useSessao } from "../dados";
 import { corDoTreino, novaSessao, proximoTreino, seriesFeitas, volume } from "../plano";
 import { irPara } from "../rota";
@@ -90,11 +90,12 @@ export function Hoje() {
       {proximo && !sessao && (
         <>
           <h2 className="secao">No treino {proximo.nome}</h2>
-          <ol className="lista-simples">
-            {proximo.itens.map((_, n) => (
-              <ItemResumo key={n} treino={proximo} n={n} />
-            ))}
-          </ol>
+          <div className="lista-exercicios">
+            {proximo.itens.map((item, n) => {
+              const ex = exercicio(item.exercicio);
+              return ex && <LinhaExercicio key={n} ex={ex} numero={n + 1} detalhe={ex.carga === "tempo" ? item.reps : `${item.series} × ${item.reps}`} />;
+            })}
+          </div>
         </>
       )}
 
@@ -116,17 +117,5 @@ export function Hoje() {
         </>
       )}
     </ComTema>
-  );
-}
-
-function ItemResumo({ treino, n }: { treino: TreinoPlano; n: number }) {
-  const item = treino.itens[n];
-  const ex = exercicio(item.exercicio);
-  if (!ex) return null;
-  return (
-    <li>
-      <a href={`#/exercicio/${ex.id}`}>{ex.nome}</a>
-      <span className="ajuda">{ex.carga === "tempo" ? item.reps : `${item.series} × ${item.reps}`}</span>
-    </li>
   );
 }

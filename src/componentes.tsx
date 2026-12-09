@@ -3,7 +3,7 @@ import { aparelho, anilhasPorLado, GRUPOS, type Exercicio } from "./academia";
 import { cancelarAviso } from "./aviso";
 import { useDescanso } from "./dados";
 import { fotosDoExercicio } from "./fotos";
-import { IconeEngrenagem } from "./icones";
+import { IconeEngrenagem, IconeHalter } from "./icones";
 import { kg, mmss, useRelogio } from "./tempo";
 
 /** Aplica a cor do treino (variável --tema) a tudo o que estiver dentro. */
@@ -148,14 +148,33 @@ export function Grafico({ valores }: { valores: number[] }) {
 }
 
 /** Início e fim do movimento, alternando (fica parado com "reduzir movimento"). */
-function Movimento({ id }: { id: string }) {
+function Movimento({ id, parada }: { id: string; parada?: boolean }) {
   const fotos = fotosDoExercicio(id);
   if (!fotos) return null;
   return (
     <span className="movimento">
       <img src={fotos[0]} alt="" loading="lazy" decoding="async" />
-      <img src={fotos[1]} alt="" loading="lazy" decoding="async" className="fim" />
+      {!parada && <img src={fotos[1]} alt="" loading="lazy" decoding="async" className="fim" />}
     </span>
+  );
+}
+
+/** Linha tocável que abre a página do exercício: foto (parada), nome, detalhe e seta. */
+export function LinhaExercicio({ ex, detalhe, numero }: { ex: Exercicio; detalhe: string; numero?: number }) {
+  return (
+    <a className="linha-exercicio" href={`#/exercicio/${ex.id}`}>
+      {numero !== undefined && <span className="numero">{numero}</span>}
+      <span className="miniatura-lista" aria-hidden="true">
+        {fotosDoExercicio(ex.id) ? <Movimento id={ex.id} parada /> : <IconeHalter tamanho={20} />}
+      </span>
+      <span className="linha-exercicio-texto">
+        <strong>{ex.nome}</strong>
+        <small>{detalhe}</small>
+      </span>
+      <span className="seta" aria-hidden="true">
+        ›
+      </span>
+    </a>
   );
 }
 

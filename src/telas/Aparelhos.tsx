@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ANILHAS, APARELHOS, CATEGORIAS, exercicio, exerciciosDoAparelho, GRUPOS, HALTERES, UNIDADE, type Categoria } from "../academia";
-import { AnilhasDaBarra, Cabecalho, ComTema, FotoExercicio, Grafico, OndeFazer } from "../componentes";
+import { AnilhasDaBarra, Cabecalho, ComTema, FotoExercicio, Grafico, LinhaExercicio, OndeFazer } from "../componentes";
 import { useHistorico } from "../dados";
 import { dataCurta, kg } from "../tempo";
 
@@ -45,16 +45,18 @@ export function Aparelhos() {
                       {a.nota ? ` · ${a.nota}` : ""}
                     </small>
                   </span>
-                  <span className="selo">{exercicios.length}</span>
+                  <span className="abrir">
+                    {exercicios.length} {exercicios.length === 1 ? "exercício" : "exercícios"}
+                    <span className="seta" aria-hidden="true">
+                      ›
+                    </span>
+                  </span>
                 </summary>
-                <ul className="lista-simples">
+                <div className="lista-exercicios">
                   {exercicios.map((e) => (
-                    <li key={e.id}>
-                      <a href={`#/exercicio/${e.id}`}>{e.nome}</a>
-                      <span className="ajuda">{GRUPOS[e.grupo]}</span>
-                    </li>
+                    <LinhaExercicio key={e.id} ex={e} detalhe={GRUPOS[e.grupo]} />
                   ))}
-                </ul>
+                </div>
               </details>
             );
           })}

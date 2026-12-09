@@ -1108,3 +1108,96 @@ ol.lista-simples li a {
   flex: 1;
   min-width: 0;
 }
+
+/* ---------- linhas de exercício (tocáveis) ---------- */
+
+.lista-exercicios {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.linha-exercicio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.1s;
+}
+
+.linha-exercicio:active {
+  transform: scale(0.98);
+}
+
+.linha-exercicio .numero {
+  margin-left: 4px;
+}
+
+.miniatura-lista {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 66px;
+  aspect-ratio: 3 / 2;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--campo);
+  color: var(--suave);
+}
+
+.linha-exercicio-texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.linha-exercicio-texto strong {
+  font-size: 0.95rem;
+}
+
+.linha-exercicio-texto small {
+  margin-top: 2px;
+  color: var(--suave);
+  font-size: 0.8rem;
+}
+
+/* Aparelho: o resumo mostra quantos exercícios tem e a seta gira ao abrir. */
+.aparelho .lista-exercicios {
+  padding: 0 12px 12px;
+}
+
+.aparelho .linha-exercicio {
+  background: var(--campo);
+  border-color: transparent;
+}
+
+.aparelho .linha-exercicio .miniatura-lista {
+  background: var(--cartao);
+}
+
+.abrir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  color: var(--tema);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.abrir .seta {
+  color: inherit;
+  transition: transform 0.2s;
+}
+
+.aparelho[open] .abrir .seta {
+  transform: rotate(90deg);
+}
